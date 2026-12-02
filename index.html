@@ -101,7 +101,7 @@ const saveWrong=a=>localStorage.setItem("secplus_wrong",JSON.stringify([...new S
 const getStats=()=>JSON.parse(localStorage.getItem("secplus_stats")||'{"attempts":0,"correct":0,"total":0,"best":0,"mockAttempts":0,"mockBest":0}');
 const getHistory=()=>JSON.parse(localStorage.getItem("secplus_history")||"[]");
 const saveHistory=h=>localStorage.setItem("secplus_history",JSON.stringify(h.slice(-20)));
-fetch("questions.json").then(r=>{if(!r.ok)throw Error("questions.json");return r.json()}).then(d=>{bank=d;refreshHome()}).catch(()=>alert("問題データを読み込めません。GitHub Pages公開直後なら再読み込みしてください。"));
+fetch("questions.json").then(r=>{if(!r.ok)throw Error("questions.json");return r.json()}).then(d=>{bank=d;mainBank=d;refreshHome()}).catch(()=>alert("問題データを読み込めません。GitHub Pages公開直後なら再読み込みしてください。"));
 function refreshHome(){const s=getStats();$("best").textContent=(s.best||0)+"%";$("wrongCount").textContent=getWrong().length+"問"}
 function hideAll(){["home","quiz","result","stats","review"].forEach(x=>$(x).classList.add("hide"))}
 function goHome(){stopTimer();hideAll();$("home").classList.remove("hide");refreshHome()}

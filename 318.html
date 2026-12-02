@@ -192,6 +192,7 @@ function showStats(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('startBtn').addEventListener('click',begin);$('checkBtn').addEventListener('click',checkAnswer);$('nextBtn').addEventListener('click',next);
+$('wrongBtn').addEventListener('click',()=>{$('mode').value='wrong';$('count').value='all';begin()});
 $('endBtn').addEventListener('click',()=>{if(confirm('ここまでの回答を結果にしますか？'))finish()});
 $('statsBtn').addEventListener('click',showStats);$('closeStatsBtn').addEventListener('click',()=>{$('stats').classList.add('hidden');$('setup').classList.remove('hidden')});
 $('againBtn').addEventListener('click',()=>{$('result').classList.add('hidden');$('setup').classList.remove('hidden')});

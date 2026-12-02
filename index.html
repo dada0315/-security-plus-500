@@ -94,7 +94,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </main>
 <footer><div class="inner"><button onclick="goHome()">🏠 メニュー</button><button onclick="startWrong()">❌ 間違い復習</button></div></footer>
 <script>
-let bank=[],session=[],idx=0,score=0,answered=false,lastSession=[],mode="training",answers=[],timerId=null,timeLeft=0;
+let bank=[],mainBank=[],session=[],idx=0,score=0,answered=false,lastSession=[],mode="training",answers=[],timerId=null,timeLeft=0;
 const $=id=>document.getElementById(id);
 const getWrong=()=>JSON.parse(localStorage.getItem("secplus_wrong")||"[]");
 const saveWrong=a=>localStorage.setItem("secplus_wrong",JSON.stringify([...new Set(a)]));

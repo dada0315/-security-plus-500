@@ -172,8 +172,10 @@ if(isCorrect){ // ゲームの決定音：テレレッ♪
 }else{// ゲーム風ブザー：ブブーッ！
     // クイズ番組風の低いブーッ！
     tone(180, 0, 0.22, "square", 0.14);
+}
 audio.resume().catch(()=>{});
-setTimeout(()=>audio.close().catch(()=>{}), 1000);}
+setTimeout(()=>audio.close().catch(()=>{}), 1000);
+}
 function answer(choice){
 const q=session[idx];
 if(mode==="mock"){

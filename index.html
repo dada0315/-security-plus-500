@@ -166,9 +166,9 @@ const osc = audio.createOscillator();
 const gain = audio.createGain();osc.type = type;osc.frequency.setValueAtTime(freq, audio.currentTime + start);gain.gain.setValueAtTime(0.001, audio.currentTime + start);gain.gain.linearRampToValueAtTime(volume, audio.currentTime + start + 0.015);gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + start + duration);
 osc.connect(gain);gain.connect(audio.destination);osc.start(audio.currentTime + start);osc.stop(audio.currentTime + start + duration + 0.02);};
 if(isCorrect){ // ゲームの決定音：テレレッ♪
-tone(660, 0, 0.09, "square", 0.09);
-tone(880, 0.10, 0.09, "square", 0.09);
-tone(1320, 0.21, 0.18, "square", 0.10);
+    // 家の玄関チャイム風「ピンポーン♪」
+    tone(880, 0, 0.18, "sine", 0.10);
+    tone(659, 0.22, 0.55, "sine", 0.10);
 }else{// ゲーム風ブザー：ブブーッ！
 tone(220, 0, 0.16, "sawtooth", 0.12);
 tone(165, 0.18, 0.28, "sawtooth", 0.12);}

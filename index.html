@@ -170,8 +170,8 @@ if(isCorrect){ // ゲームの決定音：テレレッ♪
     tone(880, 0, 0.18, "sine", 0.10);
     tone(659, 0.22, 0.55, "sine", 0.10);
 }else{// ゲーム風ブザー：ブブーッ！
-tone(220, 0, 0.16, "sawtooth", 0.12);
-tone(165, 0.18, 0.28, "sawtooth", 0.12);}
+    // クイズ番組風の低いブーッ！
+    tone(180, 0, 0.22, "square", 0.14);
 audio.resume().catch(()=>{});
 setTimeout(()=>audio.close().catch(()=>{}), 1000);}
 function answer(choice){

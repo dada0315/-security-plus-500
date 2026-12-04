@@ -140,7 +140,7 @@ function refreshHome(){const s=getStats();$("best").textContent=(s.best||0)+"%";
 function hideAll(){["home","quiz","result","stats","review"].forEach(x=>$(x).classList.add("hide"))}
 function goHome(){stopTimer();bank=mainBank;hideAll();$("home").classList.remove("hide");refreshHome()}
 async function startSet(file){stopTimer();try{const r=await fetch(file+"?v=1");if(!r.ok)throw Error("読み込み失敗");const data=await r.json();if(!Array.isArray(data)||!data.length)throw Error("問題データが空です");bank=data;session=bank;idx=0;score=0;answers=[];lastSession=session;mode="training";hideAll();$("quiz").classList.remove("hide");$("modeBadge").classList.add("hide");$("timer").classList.add("hide");render()}catch(e){bank=mainBank;alert("S問題データを読み込めませんでした。ファイル名とGitHub Pagesの公開を確認してください。")}}
-function pick(n,d){let a=bank.filter(q=>d==="all"||q.domain===d);a.sort(()=>Math.random()-.5);return a.slice(0,Math.min(n,a.length))}
+function pick(n,d){let a=bank;const s=$("sSet")?.value;if(s!=null&&s!=="all"){const start=Number(s);a=a.slice(start,start+10);a=a.filter(q=>d==="all"||q.domain===d);return a}a=a.filter(q=>d==="all"||q.domain===d);a.sort(()=>Math.random()-.5);return a.slice(0,Math.min(n,a.length))}
 function startQuiz(random=false){stopTimer();bank=mainBank;mode="training";const n=+$("count").value,d=$("domain").value;session=pick(n,d);idx=0;score=0;answers=[];lastSession=session;if(!session.length){alert("問題データがまだ読み込まれていません。");return}hideAll();$("quiz").classList.remove("hide");$("modeBadge").classList.add("hide");$("timer").classList.add("hide");render()}
 
 async function startWrong(){
